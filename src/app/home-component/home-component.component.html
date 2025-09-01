@@ -1,0 +1,32 @@
+<!-- Welcome Card -->
+<mat-card *ngIf="!isUserLoggedIn && !isAdminLoggedIn">
+  <h2>Welcome to Bank Portal</h2>
+  <a mat-raised-button routerLink="/user/dashboard">User Dashboard</a>
+  <a mat-raised-button routerLink="/admin/dashboard">Admin Dashboard</a>
+</mat-card>
+
+<!-- User Navbar -->
+<div *ngIf="isUserLoggedIn">
+  <mat-toolbar>
+    <button routerLink="/user/dashboard">Dashboard</button>
+    <button routerLink="/user/account">Accounts</button>
+    <button routerLink="/user/customer">Customers</button>
+    <button routerLink="/user/payment">Payments</button>
+    <button routerLink="/user/feedback">Feedback</button>
+    <button (click)="logout()">Logout</button>
+  </mat-toolbar>
+</div>
+
+<!-- Admin Navbar -->
+<div *ngIf="isAdminLoggedIn">
+  <mat-toolbar>
+    <button routerLink="/admin/dashboard">Dashboard</button>
+    <button routerLink="/admin/accounts">Accounts</button>
+    <button routerLink="/admin/customers">Customers</button>
+    <button routerLink="/admin/feedbacks">Feedbacks</button>
+    <button routerLink="/admin/auditlogs">Audit Logs</button>
+    <button (click)="logout()">Logout</button>
+  </mat-toolbar>
+</div>
+
+<router-outlet></router-outlet>
